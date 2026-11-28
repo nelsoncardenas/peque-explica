@@ -1,0 +1,25 @@
+{
+  "name": "peque-explica-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "16:9 Kurzgesagt-lite Remotion template for PequeExplica",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio",
+    "render:demo": "remotion render ExplainerVideo out/multiplicacion-como-suma-repetida.mp4"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.1.0",
+    "@fontsource/nunito": "^5.1.0",
+    "@remotion/captions": "^4.0.240",
+    "@remotion/cli": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

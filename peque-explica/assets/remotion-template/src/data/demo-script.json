@@ -1,0 +1,85 @@
+{
+  "topic": "Multiplicación como suma repetida",
+  "slug": "multiplicacion-como-suma-repetida",
+  "ageBand": "8-10",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "+4%",
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "title": "¿Cómo contar más rápido?",
+      "mascotExpression": "curious",
+      "narration": "¡Hola campeón! Imagina que en un torneo anotas tres goles en cada uno de tus cuatro partidos. ¿Cuántos goles hiciste en total sin contar uno por uno?",
+      "visual": {
+        "badge": "TORNEO DE GOLES",
+        "headline": "¿Cuántos goles hiciste en total?",
+        "subline": "4 partidos · 3 goles en cada partido",
+        "groups": 4,
+        "itemsPerGroup": 3
+      }
+    },
+    {
+      "id": "scene-2-analogy",
+      "type": "analogy",
+      "title": "El atajo del pase rápido",
+      "mascotExpression": "pointing",
+      "narration": "Podrías sumar tres más tres, más tres, más tres. ¡Funciona, pero es lento! La multiplicación es como un pase rápido: un atajo mágico para sumar el mismo número varias veces.",
+      "visual": {
+        "badge": "ATAJO TURBO",
+        "headline": "Multiplicar es sumar a toda velocidad",
+        "leftTitle": "Suma larga",
+        "leftFormula": "3 + 3 + 3 + 3",
+        "leftDetail": "Mismo número repetido 4 veces",
+        "rightTitle": "Pase rápido",
+        "rightFormula": "4 × 3",
+        "rightDetail": "¡Un solo golpe matemático!"
+      }
+    },
+    {
+      "id": "scene-3-steps",
+      "type": "steps",
+      "title": "Paso a paso en la cancha",
+      "mascotExpression": "happy",
+      "narration": "Mira cómo funciona paso a paso. Primero, contamos cuántos grupos iguales tenemos: son cuatro partidos. Segundo, vemos cuántos goles hay en cada grupo: tres goles. Y tercero, los juntamos como cuatro veces tres, que es igual a doce goles. ¡Cuatro por tres es doce!",
+      "visual": {
+        "badge": "PASO A PASO",
+        "headline": "4 grupos iguales de 3 goles",
+        "groups": 4,
+        "itemsPerGroup": 3,
+        "groupLabel": "Partido",
+        "itemLabel": "goles",
+        "equation": "4 × 3 = 12 goles"
+      }
+    },
+    {
+      "id": "scene-4-funfact",
+      "type": "funfact",
+      "title": "¡Dato Crack!",
+      "mascotExpression": "celebrating",
+      "narration": "¡Dato crack! El orden no cambia el marcador: cuatro grupos de tres goles dan doce, y tres grupos de cuatro goles también dan doce. ¡Es un súper poder matemático!",
+      "visual": {
+        "badge": "¡DATO CRACK!",
+        "headline": "El orden no cambia el marcador",
+        "commutativeA": "4 × 3 = 12",
+        "commutativeB": "3 × 4 = 12",
+        "subline": "4 grupos de 3  =  3 grupos de 4"
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "title": "Reto rápido en la cancha",
+      "mascotExpression": "celebrating",
+      "narration": "Ahora ya lo sabes: multiplicar es sumar grupos iguales a toda velocidad. Reto rápido: si tienes cinco bolsas con dos balones cada una, ¿cuántos balones hay? ¡Nos vemos en la cancha!",
+      "visual": {
+        "badge": "RETO RÁPIDO",
+        "takeaway": "Multiplicar = Suma repetida de grupos iguales",
+        "challengePrompt": "5 bolsas con 2 balones cada una",
+        "challengeFormula": "5 × 2 = ?",
+        "challengeGroups": 5,
+        "challengePerGroup": 2
+      }
+    }
+  ]
+}

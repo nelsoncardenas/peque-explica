@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Remotion build & temporary artifacts
+.remotion/
+dist/
+build/
+
+# Generated video, subtitles, QA frames, and audio
+peque-explica/assets/remotion-template/out/
+peque-explica/assets/remotion-template/public/audio/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
