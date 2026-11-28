@@ -16,7 +16,7 @@ Skill de código abierto ([agentskills.io](https://agentskills.io)) para agentes
 Compatible con **Antigravity, Claude Code, Cursor y Codex**:
 
 ```bash
-npx skills add <owner>/peque-explica
+npx skills add nelsoncardenas/peque-explica
 ```
 
 O copia la carpeta `peque-explica/` en el directorio de skills de tu agente.
@@ -84,7 +84,7 @@ npm run render:demo
 Install the skill (or copy `peque-explica/` into your agent's skills directory):
 
 ```bash
-npx skills add <owner>/peque-explica
+npx skills add nelsoncardenas/peque-explica
 ```
 
 Then prompt your agent in Spanish or English:
