@@ -1,150 +1,309 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { MichiGol } from "../components/MichiGol";
+import { renderCustomVisual } from "../components/CustomVisualSlot";
+import { TopicIcon } from "../components/Icons";
+import { Mascot } from "../components/Mascot";
 import { SceneWrapper } from "../components/SceneWrapper";
-import { SoccerBall } from "../components/SoccerBall";
 import { BODY_FONT, BOUNCY_SPRING, COLORS, DISPLAY_FONT, SNAPPY_SPRING } from "../theme";
-import type { SceneManifest } from "../types";
+import { deriveSceneVariation } from "../utils/seed";
+import type { SceneProps } from "./HookQuestion";
 
-export const StepDiagram: React.FC<{ scene: SceneManifest }> = ({ scene }) => {
+export const StepDiagram: React.FC<SceneProps> = ({
+  scene,
+  sceneIndex,
+  palette,
+  seed,
+  mascot,
+  theme,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const v = scene.visual;
+  const variation = deriveSceneVariation(seed, sceneIndex);
+  const mascotSide = scene.mascotSide ?? variation.mascotSide;
+  const variant = scene.layoutVariant ?? variation.variant;
+  const hasMascot = mascot !== "none";
+  const custom = renderCustomVisual(scene, palette, seed);
 
-  const groups = v.groups ?? 4;
-  const itemsPerGroup = v.itemsPerGroup ?? 3;
-  const groupLabel = v.groupLabel ?? "Grupo";
-  const eqEnter = spring({
-    frame: Math.max(0, frame - 70),
+  const bannerEnter = spring({
+    frame: Math.max(0, frame - 64),
     fps,
     config: BOUNCY_SPRING,
   });
 
+  const useGroupingMode =
+    !v.steps?.length && typeof v.groups === "number" && typeof v.itemsPerGroup === "number";
+
+  const bannerText =
+    v.equation ??
+    v.takeaway ??
+    (useGroupingMode
+      ? `${v.groups} × ${v.itemsPerGroup} = ${v.groups! * v.itemsPerGroup!}`
+      : undefined);
+
   return (
     <SceneWrapper
       badge={v.badge ?? "PASO A PASO"}
-      badgeColor={COLORS.pitchDark}
+      badgeColor={palette.successBannerBg}
+      badgeAlign={variation.badgeAlign}
       durationInFrames={scene.durationInFrames}
     >
-      <div style={{ display: "flex", alignItems: "center", width: "100%", gap: 36 }}>
-        {/* Visual step cards + equation banner */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 24 }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: mascotSide === "left" ? "row-reverse" : "row",
+          alignItems: "center",
+          width: "100%",
+          gap: 36,
+        }}
+      >
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
               fontFamily: DISPLAY_FONT,
               fontWeight: 700,
-              fontSize: 52,
-              color: COLORS.navy,
-              textShadow: "0 3px 0 rgba(255,255,255,0.8)",
+              fontSize: 50,
+              color: palette.headlineColor,
+              textShadow: palette.headlineShadow,
             }}
           >
             {v.headline ?? scene.title}
           </div>
 
-          {/* 4 pitch group cards */}
-          <div style={{ display: "flex", gap: 20 }}>
-            {Array.from({ length: groups }).map((_, gIdx) => {
-              const cardScale = spring({
-                frame: Math.max(0, frame - 10 - gIdx * 12),
-                fps,
-                config: SNAPPY_SPRING,
-              });
-              const runningTotal = (gIdx + 1) * itemsPerGroup;
-              return (
-                <div
-                  key={gIdx}
-                  style={{
-                    flex: 1,
-                    backgroundColor: COLORS.cream,
-                    border: `5px solid ${COLORS.navy}`,
-                    borderRadius: 28,
-                    padding: "20px 16px",
-                    boxShadow: "0 10px 0 #13293D",
-                    transform: `scale(${cardScale})`,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 14,
-                  }}
-                >
+          {custom ? (
+            custom
+          ) : useGroupingMode ? (
+            /* Backward-compatible grouping/accumulation mode */
+            <div style={{ display: "flex", gap: 20 }}>
+              {Array.from({ length: v.groups! }).map((_, gIdx) => {
+                const cardScale = spring({
+                  frame: Math.max(0, frame - 10 - gIdx * 12),
+                  fps,
+                  config: SNAPPY_SPRING,
+                });
+                const runningTotal = (gIdx + 1) * v.itemsPerGroup!;
+                const iconName = v.icon ?? "soccer-ball";
+                return (
                   <div
+                    key={gIdx}
                     style={{
-                      backgroundColor: COLORS.skyTop,
-                      color: COLORS.white,
-                      border: `3px solid ${COLORS.navy}`,
-                      borderRadius: 999,
-                      padding: "4px 16px",
-                      fontFamily: DISPLAY_FONT,
-                      fontWeight: 600,
-                      fontSize: 22,
+                      flex: 1,
+                      backgroundColor: palette.cardBg,
+                      border: `5px solid ${palette.cardBorder}`,
+                      borderRadius: 28,
+                      padding: "20px 16px",
+                      boxShadow: palette.cardShadow,
+                      transform: `scale(${cardScale})`,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 14,
                     }}
                   >
-                    {groupLabel} {gIdx + 1}
-                  </div>
+                    <div
+                      style={{
+                        backgroundColor: palette.secondaryBadge,
+                        color: COLORS.white,
+                        border: `3px solid ${palette.cardBorder}`,
+                        borderRadius: 999,
+                        padding: "4px 16px",
+                        fontFamily: DISPLAY_FONT,
+                        fontWeight: 600,
+                        fontSize: 22,
+                      }}
+                    >
+                      {v.groupLabel ?? "Grupo"} {gIdx + 1}
+                    </div>
 
-                  <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-                    {Array.from({ length: itemsPerGroup }).map((__, bIdx) => {
-                      const ballPop = spring({
-                        frame: Math.max(0, frame - 18 - gIdx * 12 - bIdx * 4),
-                        fps,
-                        config: BOUNCY_SPRING,
-                      });
-                      return (
-                        <div key={bIdx} style={{ transform: `scale(${ballPop})` }}>
-                          <SoccerBall size={52} spin />
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 10,
+                        justifyContent: "center",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      {Array.from({ length: v.itemsPerGroup! }).map((__, bIdx) => {
+                        const itemPop = spring({
+                          frame: Math.max(0, frame - 18 - gIdx * 12 - bIdx * 4),
+                          fps,
+                          config: BOUNCY_SPRING,
+                        });
+                        return (
+                          <div key={bIdx} style={{ transform: `scale(${itemPop})` }}>
+                            <TopicIcon name={iconName} size={50} animate />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div
+                      style={{
+                        fontFamily: BODY_FONT,
+                        fontWeight: 800,
+                        fontSize: 28,
+                        color: palette.successBannerBg,
+                      }}
+                    >
+                      Total: {runningTotal}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            /* Generic topic-agnostic step cards */
+            <div style={{ display: "flex", alignItems: "stretch", gap: variant === 1 ? 14 : 20 }}>
+              {(v.steps ?? []).slice(0, 4).map((step, idx, arr) => {
+                const cardScale = spring({
+                  frame: Math.max(0, frame - 10 - idx * 14),
+                  fps,
+                  config: SNAPPY_SPRING,
+                });
+                const stepAccent = palette.accentColors[idx % palette.accentColors.length];
+                return (
+                  <React.Fragment key={idx}>
+                    <div
+                      style={{
+                        flex: 1,
+                        backgroundColor: idx % 2 === 1 ? palette.cardAltBg : palette.cardBg,
+                        border: `5px solid ${palette.cardBorder}`,
+                        borderRadius: 28,
+                        padding: "22px 18px",
+                        boxShadow: palette.cardShadow,
+                        transform: `scale(${cardScale})`,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        textAlign: "center",
+                        gap: 12,
+                      }}
+                    >
+                      <div
+                        style={{
+                          backgroundColor: stepAccent,
+                          color: COLORS.white,
+                          border: `3px solid ${palette.cardBorder}`,
+                          borderRadius: 999,
+                          padding: "4px 18px",
+                          fontFamily: DISPLAY_FONT,
+                          fontWeight: 700,
+                          fontSize: 22,
+                        }}
+                      >
+                        {step.badge ?? `Paso ${idx + 1}`}
+                      </div>
+
+                      {step.icon && (
+                        <TopicIcon name={step.icon} size={56} animate phaseOffset={idx * 10} />
+                      )}
+
+                      <div
+                        style={{
+                          fontFamily: DISPLAY_FONT,
+                          fontWeight: 700,
+                          fontSize: 28,
+                          lineHeight: 1.15,
+                          color: COLORS.navy,
+                        }}
+                      >
+                        {step.title}
+                      </div>
+
+                      {step.detail && (
+                        <div
+                          style={{
+                            fontFamily: BODY_FONT,
+                            fontWeight: 700,
+                            fontSize: 22,
+                            lineHeight: 1.25,
+                            color: COLORS.navySoft,
+                          }}
+                        >
+                          {step.detail}
                         </div>
-                      );
-                    })}
-                  </div>
+                      )}
 
-                  <div
-                    style={{
-                      fontFamily: BODY_FONT,
-                      fontWeight: 800,
-                      fontSize: 28,
-                      color: COLORS.pitchDark,
-                    }}
-                  >
-                    Total: {runningTotal}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                      {step.highlight && (
+                        <div
+                          style={{
+                            marginTop: "auto",
+                            backgroundColor: palette.chipBg,
+                            borderRadius: 999,
+                            padding: "4px 16px",
+                            fontFamily: BODY_FONT,
+                            fontWeight: 800,
+                            fontSize: 22,
+                            color: palette.secondaryBadge,
+                          }}
+                        >
+                          {step.highlight}
+                        </div>
+                      )}
+                    </div>
 
-          {/* Bold final equation banner */}
-          <div
-            style={{
-              backgroundColor: COLORS.gold,
-              border: `6px solid ${COLORS.navy}`,
-              borderRadius: 28,
-              padding: "20px 36px",
-              boxShadow: "0 10px 0 #13293D",
-              transform: `scale(${0.85 + eqEnter * 0.15})`,
-              opacity: eqEnter,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 20,
-            }}
-          >
-            <span
+                    {variant === 1 && idx < arr.length - 1 && (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          fontFamily: DISPLAY_FONT,
+                          fontWeight: 700,
+                          fontSize: 40,
+                          color: COLORS.gold,
+                          WebkitTextStroke: `2.5px ${COLORS.navy}`,
+                        }}
+                      >
+                        ➜
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          )}
+
+          {bannerText && (
+            <div
               style={{
-                fontFamily: DISPLAY_FONT,
-                fontWeight: 700,
-                fontSize: 64,
-                color: COLORS.navy,
+                backgroundColor: COLORS.gold,
+                border: `6px solid ${palette.cardBorder}`,
+                borderRadius: 28,
+                padding: "16px 32px",
+                boxShadow: palette.cardShadow,
+                transform: `scale(${0.86 + bannerEnter * 0.14})`,
+                opacity: bannerEnter,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              {v.equation ?? `${groups} × ${itemsPerGroup} = ${groups * itemsPerGroup}`}
-            </span>
-          </div>
+              <span
+                style={{
+                  fontFamily: DISPLAY_FONT,
+                  fontWeight: 700,
+                  fontSize: bannerText.length > 26 ? 42 : 56,
+                  color: COLORS.navy,
+                  textAlign: "center",
+                }}
+              >
+                {bannerText}
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Mascot lane */}
-        <div style={{ width: 320, display: "flex", justifyContent: "center" }}>
-          <MichiGol expression={scene.mascotExpression} scale={1.04} />
-        </div>
+        {hasMascot && (
+          <div style={{ width: 320, display: "flex", justifyContent: "center" }}>
+            <Mascot
+              id={mascot}
+              expression={scene.mascotExpression}
+              scale={1.04}
+              flipX={mascotSide === "right"}
+              theme={theme}
+            />
+          </div>
+        )}
       </div>
     </SceneWrapper>
   );

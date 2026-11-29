@@ -131,6 +131,7 @@ export const MichiGol: React.FC<MichiGolProps> = ({
           fill={COLORS.gold}
           stroke={COLORS.navy}
           strokeWidth="2.5"
+          transform={flipX ? "translate(312, 0) scale(-1, 1)" : undefined}
         >
           10
         </text>

@@ -17,7 +17,7 @@
       "narration": "¡Hola campeón! Imagina que en un torneo anotas tres goles en cada uno de tus cuatro partidos. ¿Cuántos goles hiciste en total sin contar uno por uno?",
       "mascotExpression": "curious",
       "audioFile": "audio/scene-1.mp3",
-      "audioDurationMs": 10608.0,
+      "audioDurationMs": 10608,
       "leadInFrames": 8,
       "startFrame": 0,
       "durationInFrames": 340,
@@ -26,7 +26,9 @@
         "headline": "¿Cuántos goles hiciste en total?",
         "subline": "4 partidos · 3 goles en cada partido",
         "groups": 4,
-        "itemsPerGroup": 3
+        "itemsPerGroup": 3,
+        "groupLabel": "Partido",
+        "icon": "soccer-ball"
       },
       "captions": [
         {
@@ -34,189 +36,189 @@
           "startMs": 364.75,
           "endMs": 617.17,
           "timestampMs": 364.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " campeón",
           "startMs": 629.17,
           "endMs": 1194.09,
           "timestampMs": 629.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Imagina",
           "startMs": 2033.5,
           "endMs": 2478.21,
           "timestampMs": 2033.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " que",
           "startMs": 2490.21,
           "endMs": 2658.46,
           "timestampMs": 2490.21,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " en",
           "startMs": 2670.5,
           "endMs": 2778.67,
           "timestampMs": 2670.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " un",
           "startMs": 2790.71,
           "endMs": 2910.92,
           "timestampMs": 2790.71,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " torneo",
           "startMs": 2922.92,
           "endMs": 3355.63,
           "timestampMs": 2922.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " anotas",
           "startMs": 3367.63,
           "endMs": 3788.3,
           "timestampMs": 3367.63,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 3800.34,
           "endMs": 4040.72,
           "timestampMs": 3800.34,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 4052.71,
           "endMs": 4389.25,
           "timestampMs": 4052.71,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " en",
           "startMs": 4401.29,
           "endMs": 4533.5,
           "timestampMs": 4401.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cada",
           "startMs": 4545.5,
-          "endMs": 4846.0,
+          "endMs": 4846,
           "timestampMs": 4545.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " uno",
-          "startMs": 4858.0,
+          "startMs": 4858,
           "endMs": 5122.42,
-          "timestampMs": 4858.0,
-          "confidence": 1.0
+          "timestampMs": 4858,
+          "confidence": 1
         },
         {
           "text": " de",
           "startMs": 5134.46,
           "endMs": 5242.63,
           "timestampMs": 5134.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tus",
           "startMs": 5254.67,
           "endMs": 5446.96,
           "timestampMs": 5254.67,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuatro",
           "startMs": 5458.96,
           "endMs": 5759.46,
           "timestampMs": 5458.96,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " partidos",
           "startMs": 5771.46,
           "endMs": 6444.54,
           "timestampMs": 5771.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Cuántos",
           "startMs": 7285.92,
           "endMs": 7646.5,
           "timestampMs": 7285.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 7658.5,
-          "endMs": 7959.0,
+          "endMs": 7959,
           "timestampMs": 7658.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " hiciste",
-          "startMs": 7971.0,
+          "startMs": 7971,
           "endMs": 8343.58,
-          "timestampMs": 7971.0,
-          "confidence": 1.0
+          "timestampMs": 7971,
+          "confidence": 1
         },
         {
           "text": " en",
           "startMs": 8355.63,
           "endMs": 8439.75,
           "timestampMs": 8355.63,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " total",
           "startMs": 8451.75,
           "endMs": 8776.25,
           "timestampMs": 8451.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " sin",
           "startMs": 8788.29,
           "endMs": 8980.58,
           "timestampMs": 8788.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " contar",
           "startMs": 8992.63,
           "endMs": 9341.17,
           "timestampMs": 8992.63,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " uno",
           "startMs": 9353.21,
           "endMs": 9533.5,
           "timestampMs": 9353.21,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " por",
           "startMs": 9545.5,
           "endMs": 9701.75,
           "timestampMs": 9545.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " uno",
           "startMs": 9713.79,
           "endMs": 10026.29,
           "timestampMs": 9713.79,
-          "confidence": 1.0
+          "confidence": 1
         }
       ]
     },
@@ -227,7 +229,7 @@
       "narration": "Podrías sumar tres más tres, más tres, más tres. ¡Funciona, pero es lento! La multiplicación es como un pase rápido: un atajo mágico para sumar el mismo número varias veces.",
       "mascotExpression": "pointing",
       "audioFile": "audio/scene-2.mp3",
-      "audioDurationMs": 13176.0,
+      "audioDurationMs": 13176,
       "leadInFrames": 8,
       "startFrame": 340,
       "durationInFrames": 417,
@@ -247,210 +249,210 @@
           "startMs": 11698.08,
           "endMs": 12142.79,
           "timestampMs": 11698.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " sumar",
           "startMs": 12154.79,
           "endMs": 12527.37,
           "timestampMs": 12154.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 12539.42,
           "endMs": 12767.8,
           "timestampMs": 12539.42,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " más",
           "startMs": 12779.79,
           "endMs": 12996.12,
           "timestampMs": 12779.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 13008.17,
           "endMs": 13368.75,
           "timestampMs": 13008.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " más",
           "startMs": 13573.08,
           "endMs": 13825.5,
           "timestampMs": 13573.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 13837.5,
           "endMs": 14210.08,
           "timestampMs": 13837.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " más",
           "startMs": 14414.42,
           "endMs": 14654.8,
           "timestampMs": 14414.42,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 14666.83,
           "endMs": 15087.5,
           "timestampMs": 14666.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Funciona",
           "startMs": 15926.92,
           "endMs": 16563.92,
           "timestampMs": 15926.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " pero",
           "startMs": 16768.25,
           "endMs": 16972.58,
           "timestampMs": 16768.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " es",
           "startMs": 16984.62,
           "endMs": 17140.87,
           "timestampMs": 16984.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " lento",
           "startMs": 17152.88,
           "endMs": 17585.59,
           "timestampMs": 17152.88,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " La",
           "startMs": 18414.92,
           "endMs": 18511.09,
           "timestampMs": 18414.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " multiplicación",
           "startMs": 18523.08,
           "endMs": 19256.25,
           "timestampMs": 18523.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " es",
           "startMs": 19268.25,
           "endMs": 19388.46,
           "timestampMs": 19268.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " como",
           "startMs": 19400.5,
           "endMs": 19604.83,
           "timestampMs": 19400.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " un",
           "startMs": 19616.83,
           "endMs": 19773.08,
           "timestampMs": 19616.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " pase",
           "startMs": 19785.08,
           "endMs": 20061.54,
           "timestampMs": 19785.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " rápido",
           "startMs": 20073.54,
           "endMs": 20506.25,
           "timestampMs": 20073.54,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " un",
           "startMs": 20746.62,
           "endMs": 20854.79,
           "timestampMs": 20746.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " atajo",
           "startMs": 20866.83,
           "endMs": 21191.33,
           "timestampMs": 20866.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " mágico",
           "startMs": 21203.38,
           "endMs": 21648.09,
           "timestampMs": 21203.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " para",
           "startMs": 21660.08,
           "endMs": 21828.33,
           "timestampMs": 21660.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " sumar",
           "startMs": 21840.38,
           "endMs": 22164.88,
           "timestampMs": 21840.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " el",
           "startMs": 22176.92,
           "endMs": 22285.09,
           "timestampMs": 22176.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " mismo",
           "startMs": 22297.12,
           "endMs": 22609.62,
           "timestampMs": 22297.12,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " número",
           "startMs": 22621.62,
           "endMs": 22982.2,
           "timestampMs": 22621.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " varias",
           "startMs": 22994.25,
           "endMs": 23402.92,
           "timestampMs": 22994.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " veces",
           "startMs": 23414.92,
           "endMs": 23919.71,
           "timestampMs": 23414.92,
-          "confidence": 1.0
+          "confidence": 1
         }
       ]
     },
@@ -461,7 +463,7 @@
       "narration": "Mira cómo funciona paso a paso. Primero, contamos cuántos grupos iguales tenemos: son cuatro partidos. Segundo, vemos cuántos goles hay en cada grupo: tres goles. Y tercero, los juntamos como cuatro veces tres, que es igual a doce goles. ¡Cuatro por tres es doce!",
       "mascotExpression": "happy",
       "audioFile": "audio/scene-3.mp3",
-      "audioDurationMs": 20352.0,
+      "audioDurationMs": 20352,
       "leadInFrames": 8,
       "startFrame": 757,
       "durationInFrames": 632,
@@ -472,7 +474,8 @@
         "itemsPerGroup": 3,
         "groupLabel": "Partido",
         "itemLabel": "goles",
-        "equation": "4 × 3 = 12 goles"
+        "equation": "4 × 3 = 12 goles",
+        "icon": "soccer-ball"
       },
       "captions": [
         {
@@ -480,308 +483,308 @@
           "startMs": 25598.08,
           "endMs": 25898.58,
           "timestampMs": 25598.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cómo",
           "startMs": 25910.58,
           "endMs": 26138.96,
           "timestampMs": 25910.58,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " funciona",
           "startMs": 26150.96,
           "endMs": 26679.79,
           "timestampMs": 26150.96,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " paso",
           "startMs": 26691.83,
           "endMs": 27016.33,
           "timestampMs": 26691.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " a",
           "startMs": 27028.38,
           "endMs": 27088.46,
           "timestampMs": 27028.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " paso",
           "startMs": 27100.5,
           "endMs": 27509.17,
           "timestampMs": 27100.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Primero",
           "startMs": 28336.54,
           "endMs": 28769.25,
           "timestampMs": 28336.54,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " contamos",
           "startMs": 29081.75,
           "endMs": 29490.42,
           "timestampMs": 29081.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuántos",
           "startMs": 29502.42,
           "endMs": 29838.96,
           "timestampMs": 29502.42,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " grupos",
           "startMs": 29850.96,
           "endMs": 30235.58,
           "timestampMs": 29850.96,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " iguales",
           "startMs": 30247.58,
           "endMs": 30692.29,
           "timestampMs": 30247.58,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tenemos",
           "startMs": 30704.33,
           "endMs": 31197.12,
           "timestampMs": 30704.33,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " son",
           "startMs": 31509.62,
           "endMs": 31810.12,
           "timestampMs": 31509.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuatro",
           "startMs": 31822.12,
           "endMs": 32134.62,
           "timestampMs": 31822.12,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " partidos",
           "startMs": 32146.62,
           "endMs": 32843.74,
           "timestampMs": 32146.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Segundo",
           "startMs": 33673.08,
           "endMs": 34141.83,
           "timestampMs": 33673.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " vemos",
           "startMs": 34466.33,
           "endMs": 34754.79,
           "timestampMs": 34466.33,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuántos",
           "startMs": 34766.83,
           "endMs": 35103.37,
           "timestampMs": 34766.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 35115.38,
           "endMs": 35475.96,
           "timestampMs": 35115.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " hay",
-          "startMs": 35488.0,
+          "startMs": 35488,
           "endMs": 35632.25,
-          "timestampMs": 35488.0,
-          "confidence": 1.0
+          "timestampMs": 35488,
+          "confidence": 1
         },
         {
           "text": " en",
           "startMs": 35644.25,
           "endMs": 35764.46,
           "timestampMs": 35644.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cada",
           "startMs": 35776.46,
           "endMs": 36028.88,
           "timestampMs": 35776.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " grupo",
           "startMs": 36040.88,
           "endMs": 36389.42,
           "timestampMs": 36040.88,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 36665.88,
           "endMs": 36906.26,
           "timestampMs": 36665.88,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 36918.25,
           "endMs": 37447.08,
           "timestampMs": 36918.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Y",
           "startMs": 38288.46,
           "endMs": 38396.63,
           "timestampMs": 38288.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tercero",
           "startMs": 38408.67,
           "endMs": 38817.34,
           "timestampMs": 38408.67,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " los",
           "startMs": 39141.83,
-          "endMs": 39250.0,
+          "endMs": 39250,
           "timestampMs": 39141.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " juntamos",
-          "startMs": 39262.0,
+          "startMs": 39262,
           "endMs": 39646.62,
-          "timestampMs": 39262.0,
-          "confidence": 1.0
+          "timestampMs": 39262,
+          "confidence": 1
         },
         {
           "text": " como",
           "startMs": 39658.67,
           "endMs": 39899.05,
           "timestampMs": 39658.67,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuatro",
           "startMs": 39911.04,
           "endMs": 40223.54,
           "timestampMs": 39911.04,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " veces",
           "startMs": 40235.58,
           "endMs": 40548.08,
           "timestampMs": 40235.58,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 40560.08,
           "endMs": 40872.58,
           "timestampMs": 40560.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " que",
           "startMs": 41149.04,
           "endMs": 41329.33,
           "timestampMs": 41149.04,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " es",
           "startMs": 41341.33,
           "endMs": 41509.58,
           "timestampMs": 41341.33,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " igual",
           "startMs": 41521.62,
           "endMs": 41834.12,
           "timestampMs": 41521.62,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " a",
           "startMs": 41846.17,
           "endMs": 41906.25,
           "timestampMs": 41846.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " doce",
           "startMs": 41918.25,
           "endMs": 42242.75,
           "timestampMs": 41918.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 42254.79,
           "endMs": 42783.62,
           "timestampMs": 42254.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Cuatro",
-          "startMs": 43625.0,
+          "startMs": 43625,
           "endMs": 43949.5,
-          "timestampMs": 43625.0,
-          "confidence": 1.0
+          "timestampMs": 43625,
+          "confidence": 1
         },
         {
           "text": " por",
           "startMs": 43961.54,
           "endMs": 44177.87,
           "timestampMs": 43961.54,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 44189.92,
           "endMs": 44466.38,
           "timestampMs": 44189.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " es",
           "startMs": 44478.38,
           "endMs": 44622.63,
           "timestampMs": 44478.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " doce",
           "startMs": 44634.62,
           "endMs": 45007.2,
           "timestampMs": 44634.62,
-          "confidence": 1.0
+          "confidence": 1
         }
       ]
     },
@@ -792,7 +795,7 @@
       "narration": "¡Dato crack! El orden no cambia el marcador: cuatro grupos de tres goles dan doce, y tres grupos de cuatro goles también dan doce. ¡Es un súper poder matemático!",
       "mascotExpression": "celebrating",
       "audioFile": "audio/scene-4.mp3",
-      "audioDurationMs": 11304.0,
+      "audioDurationMs": 11304,
       "leadInFrames": 8,
       "startFrame": 1389,
       "durationInFrames": 361,
@@ -801,7 +804,8 @@
         "headline": "El orden no cambia el marcador",
         "commutativeA": "4 × 3 = 12",
         "commutativeB": "3 × 4 = 12",
-        "subline": "4 grupos de 3  =  3 grupos de 4"
+        "subline": "4 grupos de 3  =  3 grupos de 4",
+        "showBallArrays": true
       },
       "captions": [
         {
@@ -809,203 +813,203 @@
           "startMs": 46665.21,
           "endMs": 46977.71,
           "timestampMs": 46665.21,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " crack",
           "startMs": 46989.75,
           "endMs": 47398.42,
           "timestampMs": 46989.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " El",
           "startMs": 48237.34,
           "endMs": 48393.59,
           "timestampMs": 48237.34,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " orden",
           "startMs": 48405.63,
           "endMs": 48682.09,
           "timestampMs": 48405.63,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " no",
           "startMs": 48694.09,
           "endMs": 48826.3,
           "timestampMs": 48694.09,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cambia",
           "startMs": 48838.29,
           "endMs": 49126.75,
           "timestampMs": 48838.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " el",
           "startMs": 49138.79,
           "endMs": 49210.91,
           "timestampMs": 49138.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " marcador",
           "startMs": 49222.92,
           "endMs": 49715.71,
           "timestampMs": 49222.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuatro",
           "startMs": 50040.21,
           "endMs": 50328.67,
           "timestampMs": 50040.21,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " grupos",
           "startMs": 50340.71,
           "endMs": 50665.21,
           "timestampMs": 50340.71,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " de",
           "startMs": 50677.25,
           "endMs": 50797.46,
           "timestampMs": 50677.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 50809.46,
           "endMs": 51049.84,
           "timestampMs": 50809.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 51061.88,
           "endMs": 51386.38,
           "timestampMs": 51061.88,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " dan",
           "startMs": 51398.42,
           "endMs": 51578.71,
           "timestampMs": 51398.42,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " doce",
           "startMs": 51590.71,
           "endMs": 51879.17,
           "timestampMs": 51590.71,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " y",
           "startMs": 52119.55,
           "endMs": 52227.72,
           "timestampMs": 52119.55,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " tres",
           "startMs": 52239.75,
           "endMs": 52444.08,
           "timestampMs": 52239.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " grupos",
           "startMs": 52456.09,
           "endMs": 52792.63,
           "timestampMs": 52456.09,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " de",
           "startMs": 52804.67,
           "endMs": 52888.79,
           "timestampMs": 52804.67,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuatro",
           "startMs": 52900.79,
           "endMs": 53213.29,
           "timestampMs": 52900.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " goles",
           "startMs": 53225.34,
           "endMs": 53597.92,
           "timestampMs": 53225.34,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " también",
           "startMs": 53609.92,
           "endMs": 54018.59,
           "timestampMs": 53609.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " dan",
           "startMs": 54030.63,
           "endMs": 54210.92,
           "timestampMs": 54030.63,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " doce",
           "startMs": 54222.92,
           "endMs": 54583.5,
           "timestampMs": 54222.92,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Es",
           "startMs": 55412.84,
           "endMs": 55581.09,
           "timestampMs": 55412.84,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " un",
           "startMs": 55593.13,
           "endMs": 55701.3,
           "timestampMs": 55593.13,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " súper",
           "startMs": 55713.29,
           "endMs": 56025.79,
           "timestampMs": 55713.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " poder",
           "startMs": 56037.84,
           "endMs": 56314.3,
           "timestampMs": 56037.84,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " matemático",
           "startMs": 56326.29,
           "endMs": 57035.41,
           "timestampMs": 56326.29,
-          "confidence": 1.0
+          "confidence": 1
         }
       ]
     },
@@ -1016,7 +1020,7 @@
       "narration": "Ahora ya lo sabes: multiplicar es sumar grupos iguales a toda velocidad. Reto rápido: si tienes cinco bolsas con dos balones cada una, ¿cuántos balones hay? ¡Nos vemos en la cancha!",
       "mascotExpression": "celebrating",
       "audioFile": "audio/scene-5.mp3",
-      "audioDurationMs": 12960.0,
+      "audioDurationMs": 12960,
       "leadInFrames": 8,
       "startFrame": 1750,
       "durationInFrames": 424,
@@ -1026,7 +1030,8 @@
         "challengePrompt": "5 bolsas con 2 balones cada una",
         "challengeFormula": "5 × 2 = ?",
         "challengeGroups": 5,
-        "challengePerGroup": 2
+        "challengePerGroup": 2,
+        "icon": "soccer-ball"
       },
       "captions": [
         {
@@ -1034,217 +1039,217 @@
           "startMs": 58698.08,
           "endMs": 59094.7,
           "timestampMs": 58698.08,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " ya",
           "startMs": 59106.75,
-          "endMs": 59263.0,
+          "endMs": 59263,
           "timestampMs": 59106.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " lo",
-          "startMs": 59275.0,
+          "startMs": 59275,
           "endMs": 59359.12,
-          "timestampMs": 59275.0,
-          "confidence": 1.0
+          "timestampMs": 59275,
+          "confidence": 1
         },
         {
           "text": " sabes",
           "startMs": 59371.17,
           "endMs": 59839.92,
           "timestampMs": 59371.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " multiplicar",
           "startMs": 60080.29,
           "endMs": 60621.17,
           "timestampMs": 60080.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " es",
           "startMs": 60633.17,
           "endMs": 60705.29,
           "timestampMs": 60633.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " sumar",
           "startMs": 60717.29,
           "endMs": 61005.75,
           "timestampMs": 60717.29,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " grupos",
           "startMs": 61017.79,
           "endMs": 61402.41,
           "timestampMs": 61017.79,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " iguales",
           "startMs": 61414.42,
           "endMs": 61907.21,
           "timestampMs": 61414.42,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " a",
           "startMs": 61919.25,
           "endMs": 61991.37,
           "timestampMs": 61919.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " toda",
           "startMs": 62003.38,
           "endMs": 62303.88,
           "timestampMs": 62003.38,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " velocidad",
           "startMs": 62315.88,
           "endMs": 62928.88,
           "timestampMs": 62315.88,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Reto",
           "startMs": 63768.25,
           "endMs": 64104.79,
           "timestampMs": 63768.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " rápido",
           "startMs": 64116.83,
           "endMs": 64561.54,
           "timestampMs": 64116.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " si",
-          "startMs": 64850.0,
+          "startMs": 64850,
           "endMs": 65006.25,
-          "timestampMs": 64850.0,
-          "confidence": 1.0
+          "timestampMs": 64850,
+          "confidence": 1
         },
         {
           "text": " tienes",
           "startMs": 65018.25,
           "endMs": 65318.75,
           "timestampMs": 65018.25,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cinco",
           "startMs": 65330.75,
           "endMs": 65595.17,
           "timestampMs": 65330.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " bolsas",
           "startMs": 65607.21,
           "endMs": 65991.83,
           "timestampMs": 65607.21,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " con",
           "startMs": 66003.83,
           "endMs": 66184.12,
           "timestampMs": 66003.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " dos",
           "startMs": 66196.17,
           "endMs": 66364.42,
           "timestampMs": 66196.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " balones",
           "startMs": 66376.46,
           "endMs": 66821.17,
           "timestampMs": 66376.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cada",
           "startMs": 66833.17,
           "endMs": 67085.59,
           "timestampMs": 66833.17,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " una",
           "startMs": 67097.58,
           "endMs": 67337.96,
           "timestampMs": 67097.58,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cuántos",
           "startMs": 67638.46,
-          "endMs": 67975.0,
+          "endMs": 67975,
           "timestampMs": 67638.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " balones",
-          "startMs": 67987.0,
+          "startMs": 67987,
           "endMs": 68443.75,
-          "timestampMs": 67987.0,
-          "confidence": 1.0
+          "timestampMs": 67987,
+          "confidence": 1
         },
         {
           "text": " hay",
           "startMs": 68455.75,
           "endMs": 68660.08,
           "timestampMs": 68455.75,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " Nos",
           "startMs": 69501.46,
           "endMs": 69729.84,
           "timestampMs": 69501.46,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " vemos",
           "startMs": 69741.83,
           "endMs": 70042.33,
           "timestampMs": 69741.83,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " en",
           "startMs": 70054.33,
           "endMs": 70138.45,
           "timestampMs": 70054.33,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " la",
           "startMs": 70150.5,
           "endMs": 70234.62,
           "timestampMs": 70150.5,
-          "confidence": 1.0
+          "confidence": 1
         },
         {
           "text": " cancha",
           "startMs": 70246.62,
           "endMs": 70727.37,
           "timestampMs": 70246.62,
-          "confidence": 1.0
+          "confidence": 1
         }
       ]
     }
@@ -1255,1127 +1260,1131 @@
       "startMs": 364.75,
       "endMs": 617.17,
       "timestampMs": 364.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " campeón",
       "startMs": 629.17,
       "endMs": 1194.09,
       "timestampMs": 629.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Imagina",
       "startMs": 2033.5,
       "endMs": 2478.21,
       "timestampMs": 2033.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " que",
       "startMs": 2490.21,
       "endMs": 2658.46,
       "timestampMs": 2490.21,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " en",
       "startMs": 2670.5,
       "endMs": 2778.67,
       "timestampMs": 2670.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " un",
       "startMs": 2790.71,
       "endMs": 2910.92,
       "timestampMs": 2790.71,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " torneo",
       "startMs": 2922.92,
       "endMs": 3355.63,
       "timestampMs": 2922.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " anotas",
       "startMs": 3367.63,
       "endMs": 3788.3,
       "timestampMs": 3367.63,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 3800.34,
       "endMs": 4040.72,
       "timestampMs": 3800.34,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 4052.71,
       "endMs": 4389.25,
       "timestampMs": 4052.71,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " en",
       "startMs": 4401.29,
       "endMs": 4533.5,
       "timestampMs": 4401.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cada",
       "startMs": 4545.5,
-      "endMs": 4846.0,
+      "endMs": 4846,
       "timestampMs": 4545.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " uno",
-      "startMs": 4858.0,
+      "startMs": 4858,
       "endMs": 5122.42,
-      "timestampMs": 4858.0,
-      "confidence": 1.0
+      "timestampMs": 4858,
+      "confidence": 1
     },
     {
       "text": " de",
       "startMs": 5134.46,
       "endMs": 5242.63,
       "timestampMs": 5134.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tus",
       "startMs": 5254.67,
       "endMs": 5446.96,
       "timestampMs": 5254.67,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuatro",
       "startMs": 5458.96,
       "endMs": 5759.46,
       "timestampMs": 5458.96,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " partidos",
       "startMs": 5771.46,
       "endMs": 6444.54,
       "timestampMs": 5771.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Cuántos",
       "startMs": 7285.92,
       "endMs": 7646.5,
       "timestampMs": 7285.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 7658.5,
-      "endMs": 7959.0,
+      "endMs": 7959,
       "timestampMs": 7658.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " hiciste",
-      "startMs": 7971.0,
+      "startMs": 7971,
       "endMs": 8343.58,
-      "timestampMs": 7971.0,
-      "confidence": 1.0
+      "timestampMs": 7971,
+      "confidence": 1
     },
     {
       "text": " en",
       "startMs": 8355.63,
       "endMs": 8439.75,
       "timestampMs": 8355.63,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " total",
       "startMs": 8451.75,
       "endMs": 8776.25,
       "timestampMs": 8451.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " sin",
       "startMs": 8788.29,
       "endMs": 8980.58,
       "timestampMs": 8788.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " contar",
       "startMs": 8992.63,
       "endMs": 9341.17,
       "timestampMs": 8992.63,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " uno",
       "startMs": 9353.21,
       "endMs": 9533.5,
       "timestampMs": 9353.21,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " por",
       "startMs": 9545.5,
       "endMs": 9701.75,
       "timestampMs": 9545.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " uno",
       "startMs": 9713.79,
       "endMs": 10026.29,
       "timestampMs": 9713.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Podrías",
       "startMs": 11698.08,
       "endMs": 12142.79,
       "timestampMs": 11698.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " sumar",
       "startMs": 12154.79,
       "endMs": 12527.37,
       "timestampMs": 12154.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 12539.42,
       "endMs": 12767.8,
       "timestampMs": 12539.42,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " más",
       "startMs": 12779.79,
       "endMs": 12996.12,
       "timestampMs": 12779.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 13008.17,
       "endMs": 13368.75,
       "timestampMs": 13008.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " más",
       "startMs": 13573.08,
       "endMs": 13825.5,
       "timestampMs": 13573.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 13837.5,
       "endMs": 14210.08,
       "timestampMs": 13837.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " más",
       "startMs": 14414.42,
       "endMs": 14654.8,
       "timestampMs": 14414.42,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 14666.83,
       "endMs": 15087.5,
       "timestampMs": 14666.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Funciona",
       "startMs": 15926.92,
       "endMs": 16563.92,
       "timestampMs": 15926.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " pero",
       "startMs": 16768.25,
       "endMs": 16972.58,
       "timestampMs": 16768.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " es",
       "startMs": 16984.62,
       "endMs": 17140.87,
       "timestampMs": 16984.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " lento",
       "startMs": 17152.88,
       "endMs": 17585.59,
       "timestampMs": 17152.88,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " La",
       "startMs": 18414.92,
       "endMs": 18511.09,
       "timestampMs": 18414.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " multiplicación",
       "startMs": 18523.08,
       "endMs": 19256.25,
       "timestampMs": 18523.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " es",
       "startMs": 19268.25,
       "endMs": 19388.46,
       "timestampMs": 19268.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " como",
       "startMs": 19400.5,
       "endMs": 19604.83,
       "timestampMs": 19400.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " un",
       "startMs": 19616.83,
       "endMs": 19773.08,
       "timestampMs": 19616.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " pase",
       "startMs": 19785.08,
       "endMs": 20061.54,
       "timestampMs": 19785.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " rápido",
       "startMs": 20073.54,
       "endMs": 20506.25,
       "timestampMs": 20073.54,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " un",
       "startMs": 20746.62,
       "endMs": 20854.79,
       "timestampMs": 20746.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " atajo",
       "startMs": 20866.83,
       "endMs": 21191.33,
       "timestampMs": 20866.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " mágico",
       "startMs": 21203.38,
       "endMs": 21648.09,
       "timestampMs": 21203.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " para",
       "startMs": 21660.08,
       "endMs": 21828.33,
       "timestampMs": 21660.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " sumar",
       "startMs": 21840.38,
       "endMs": 22164.88,
       "timestampMs": 21840.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " el",
       "startMs": 22176.92,
       "endMs": 22285.09,
       "timestampMs": 22176.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " mismo",
       "startMs": 22297.12,
       "endMs": 22609.62,
       "timestampMs": 22297.12,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " número",
       "startMs": 22621.62,
       "endMs": 22982.2,
       "timestampMs": 22621.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " varias",
       "startMs": 22994.25,
       "endMs": 23402.92,
       "timestampMs": 22994.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " veces",
       "startMs": 23414.92,
       "endMs": 23919.71,
       "timestampMs": 23414.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Mira",
       "startMs": 25598.08,
       "endMs": 25898.58,
       "timestampMs": 25598.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cómo",
       "startMs": 25910.58,
       "endMs": 26138.96,
       "timestampMs": 25910.58,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " funciona",
       "startMs": 26150.96,
       "endMs": 26679.79,
       "timestampMs": 26150.96,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " paso",
       "startMs": 26691.83,
       "endMs": 27016.33,
       "timestampMs": 26691.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " a",
       "startMs": 27028.38,
       "endMs": 27088.46,
       "timestampMs": 27028.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " paso",
       "startMs": 27100.5,
       "endMs": 27509.17,
       "timestampMs": 27100.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Primero",
       "startMs": 28336.54,
       "endMs": 28769.25,
       "timestampMs": 28336.54,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " contamos",
       "startMs": 29081.75,
       "endMs": 29490.42,
       "timestampMs": 29081.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuántos",
       "startMs": 29502.42,
       "endMs": 29838.96,
       "timestampMs": 29502.42,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " grupos",
       "startMs": 29850.96,
       "endMs": 30235.58,
       "timestampMs": 29850.96,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " iguales",
       "startMs": 30247.58,
       "endMs": 30692.29,
       "timestampMs": 30247.58,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tenemos",
       "startMs": 30704.33,
       "endMs": 31197.12,
       "timestampMs": 30704.33,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " son",
       "startMs": 31509.62,
       "endMs": 31810.12,
       "timestampMs": 31509.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuatro",
       "startMs": 31822.12,
       "endMs": 32134.62,
       "timestampMs": 31822.12,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " partidos",
       "startMs": 32146.62,
       "endMs": 32843.74,
       "timestampMs": 32146.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Segundo",
       "startMs": 33673.08,
       "endMs": 34141.83,
       "timestampMs": 33673.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " vemos",
       "startMs": 34466.33,
       "endMs": 34754.79,
       "timestampMs": 34466.33,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuántos",
       "startMs": 34766.83,
       "endMs": 35103.37,
       "timestampMs": 34766.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 35115.38,
       "endMs": 35475.96,
       "timestampMs": 35115.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " hay",
-      "startMs": 35488.0,
+      "startMs": 35488,
       "endMs": 35632.25,
-      "timestampMs": 35488.0,
-      "confidence": 1.0
+      "timestampMs": 35488,
+      "confidence": 1
     },
     {
       "text": " en",
       "startMs": 35644.25,
       "endMs": 35764.46,
       "timestampMs": 35644.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cada",
       "startMs": 35776.46,
       "endMs": 36028.88,
       "timestampMs": 35776.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " grupo",
       "startMs": 36040.88,
       "endMs": 36389.42,
       "timestampMs": 36040.88,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 36665.88,
       "endMs": 36906.26,
       "timestampMs": 36665.88,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 36918.25,
       "endMs": 37447.08,
       "timestampMs": 36918.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Y",
       "startMs": 38288.46,
       "endMs": 38396.63,
       "timestampMs": 38288.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tercero",
       "startMs": 38408.67,
       "endMs": 38817.34,
       "timestampMs": 38408.67,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " los",
       "startMs": 39141.83,
-      "endMs": 39250.0,
+      "endMs": 39250,
       "timestampMs": 39141.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " juntamos",
-      "startMs": 39262.0,
+      "startMs": 39262,
       "endMs": 39646.62,
-      "timestampMs": 39262.0,
-      "confidence": 1.0
+      "timestampMs": 39262,
+      "confidence": 1
     },
     {
       "text": " como",
       "startMs": 39658.67,
       "endMs": 39899.05,
       "timestampMs": 39658.67,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuatro",
       "startMs": 39911.04,
       "endMs": 40223.54,
       "timestampMs": 39911.04,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " veces",
       "startMs": 40235.58,
       "endMs": 40548.08,
       "timestampMs": 40235.58,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 40560.08,
       "endMs": 40872.58,
       "timestampMs": 40560.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " que",
       "startMs": 41149.04,
       "endMs": 41329.33,
       "timestampMs": 41149.04,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " es",
       "startMs": 41341.33,
       "endMs": 41509.58,
       "timestampMs": 41341.33,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " igual",
       "startMs": 41521.62,
       "endMs": 41834.12,
       "timestampMs": 41521.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " a",
       "startMs": 41846.17,
       "endMs": 41906.25,
       "timestampMs": 41846.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " doce",
       "startMs": 41918.25,
       "endMs": 42242.75,
       "timestampMs": 41918.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 42254.79,
       "endMs": 42783.62,
       "timestampMs": 42254.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Cuatro",
-      "startMs": 43625.0,
+      "startMs": 43625,
       "endMs": 43949.5,
-      "timestampMs": 43625.0,
-      "confidence": 1.0
+      "timestampMs": 43625,
+      "confidence": 1
     },
     {
       "text": " por",
       "startMs": 43961.54,
       "endMs": 44177.87,
       "timestampMs": 43961.54,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 44189.92,
       "endMs": 44466.38,
       "timestampMs": 44189.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " es",
       "startMs": 44478.38,
       "endMs": 44622.63,
       "timestampMs": 44478.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " doce",
       "startMs": 44634.62,
       "endMs": 45007.2,
       "timestampMs": 44634.62,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Dato",
       "startMs": 46665.21,
       "endMs": 46977.71,
       "timestampMs": 46665.21,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " crack",
       "startMs": 46989.75,
       "endMs": 47398.42,
       "timestampMs": 46989.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " El",
       "startMs": 48237.34,
       "endMs": 48393.59,
       "timestampMs": 48237.34,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " orden",
       "startMs": 48405.63,
       "endMs": 48682.09,
       "timestampMs": 48405.63,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " no",
       "startMs": 48694.09,
       "endMs": 48826.3,
       "timestampMs": 48694.09,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cambia",
       "startMs": 48838.29,
       "endMs": 49126.75,
       "timestampMs": 48838.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " el",
       "startMs": 49138.79,
       "endMs": 49210.91,
       "timestampMs": 49138.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " marcador",
       "startMs": 49222.92,
       "endMs": 49715.71,
       "timestampMs": 49222.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuatro",
       "startMs": 50040.21,
       "endMs": 50328.67,
       "timestampMs": 50040.21,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " grupos",
       "startMs": 50340.71,
       "endMs": 50665.21,
       "timestampMs": 50340.71,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " de",
       "startMs": 50677.25,
       "endMs": 50797.46,
       "timestampMs": 50677.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 50809.46,
       "endMs": 51049.84,
       "timestampMs": 50809.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 51061.88,
       "endMs": 51386.38,
       "timestampMs": 51061.88,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " dan",
       "startMs": 51398.42,
       "endMs": 51578.71,
       "timestampMs": 51398.42,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " doce",
       "startMs": 51590.71,
       "endMs": 51879.17,
       "timestampMs": 51590.71,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " y",
       "startMs": 52119.55,
       "endMs": 52227.72,
       "timestampMs": 52119.55,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " tres",
       "startMs": 52239.75,
       "endMs": 52444.08,
       "timestampMs": 52239.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " grupos",
       "startMs": 52456.09,
       "endMs": 52792.63,
       "timestampMs": 52456.09,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " de",
       "startMs": 52804.67,
       "endMs": 52888.79,
       "timestampMs": 52804.67,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuatro",
       "startMs": 52900.79,
       "endMs": 53213.29,
       "timestampMs": 52900.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " goles",
       "startMs": 53225.34,
       "endMs": 53597.92,
       "timestampMs": 53225.34,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " también",
       "startMs": 53609.92,
       "endMs": 54018.59,
       "timestampMs": 53609.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " dan",
       "startMs": 54030.63,
       "endMs": 54210.92,
       "timestampMs": 54030.63,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " doce",
       "startMs": 54222.92,
       "endMs": 54583.5,
       "timestampMs": 54222.92,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Es",
       "startMs": 55412.84,
       "endMs": 55581.09,
       "timestampMs": 55412.84,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " un",
       "startMs": 55593.13,
       "endMs": 55701.3,
       "timestampMs": 55593.13,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " súper",
       "startMs": 55713.29,
       "endMs": 56025.79,
       "timestampMs": 55713.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " poder",
       "startMs": 56037.84,
       "endMs": 56314.3,
       "timestampMs": 56037.84,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " matemático",
       "startMs": 56326.29,
       "endMs": 57035.41,
       "timestampMs": 56326.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Ahora",
       "startMs": 58698.08,
       "endMs": 59094.7,
       "timestampMs": 58698.08,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " ya",
       "startMs": 59106.75,
-      "endMs": 59263.0,
+      "endMs": 59263,
       "timestampMs": 59106.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " lo",
-      "startMs": 59275.0,
+      "startMs": 59275,
       "endMs": 59359.12,
-      "timestampMs": 59275.0,
-      "confidence": 1.0
+      "timestampMs": 59275,
+      "confidence": 1
     },
     {
       "text": " sabes",
       "startMs": 59371.17,
       "endMs": 59839.92,
       "timestampMs": 59371.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " multiplicar",
       "startMs": 60080.29,
       "endMs": 60621.17,
       "timestampMs": 60080.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " es",
       "startMs": 60633.17,
       "endMs": 60705.29,
       "timestampMs": 60633.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " sumar",
       "startMs": 60717.29,
       "endMs": 61005.75,
       "timestampMs": 60717.29,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " grupos",
       "startMs": 61017.79,
       "endMs": 61402.41,
       "timestampMs": 61017.79,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " iguales",
       "startMs": 61414.42,
       "endMs": 61907.21,
       "timestampMs": 61414.42,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " a",
       "startMs": 61919.25,
       "endMs": 61991.37,
       "timestampMs": 61919.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " toda",
       "startMs": 62003.38,
       "endMs": 62303.88,
       "timestampMs": 62003.38,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " velocidad",
       "startMs": 62315.88,
       "endMs": 62928.88,
       "timestampMs": 62315.88,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Reto",
       "startMs": 63768.25,
       "endMs": 64104.79,
       "timestampMs": 63768.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " rápido",
       "startMs": 64116.83,
       "endMs": 64561.54,
       "timestampMs": 64116.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " si",
-      "startMs": 64850.0,
+      "startMs": 64850,
       "endMs": 65006.25,
-      "timestampMs": 64850.0,
-      "confidence": 1.0
+      "timestampMs": 64850,
+      "confidence": 1
     },
     {
       "text": " tienes",
       "startMs": 65018.25,
       "endMs": 65318.75,
       "timestampMs": 65018.25,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cinco",
       "startMs": 65330.75,
       "endMs": 65595.17,
       "timestampMs": 65330.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " bolsas",
       "startMs": 65607.21,
       "endMs": 65991.83,
       "timestampMs": 65607.21,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " con",
       "startMs": 66003.83,
       "endMs": 66184.12,
       "timestampMs": 66003.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " dos",
       "startMs": 66196.17,
       "endMs": 66364.42,
       "timestampMs": 66196.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " balones",
       "startMs": 66376.46,
       "endMs": 66821.17,
       "timestampMs": 66376.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cada",
       "startMs": 66833.17,
       "endMs": 67085.59,
       "timestampMs": 66833.17,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " una",
       "startMs": 67097.58,
       "endMs": 67337.96,
       "timestampMs": 67097.58,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cuántos",
       "startMs": 67638.46,
-      "endMs": 67975.0,
+      "endMs": 67975,
       "timestampMs": 67638.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " balones",
-      "startMs": 67987.0,
+      "startMs": 67987,
       "endMs": 68443.75,
-      "timestampMs": 67987.0,
-      "confidence": 1.0
+      "timestampMs": 67987,
+      "confidence": 1
     },
     {
       "text": " hay",
       "startMs": 68455.75,
       "endMs": 68660.08,
       "timestampMs": 68455.75,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " Nos",
       "startMs": 69501.46,
       "endMs": 69729.84,
       "timestampMs": 69501.46,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " vemos",
       "startMs": 69741.83,
       "endMs": 70042.33,
       "timestampMs": 69741.83,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " en",
       "startMs": 70054.33,
       "endMs": 70138.45,
       "timestampMs": 70054.33,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " la",
       "startMs": 70150.5,
       "endMs": 70234.62,
       "timestampMs": 70150.5,
-      "confidence": 1.0
+      "confidence": 1
     },
     {
       "text": " cancha",
       "startMs": 70246.62,
       "endMs": 70727.37,
       "timestampMs": 70246.62,
-      "confidence": 1.0
+      "confidence": 1
     }
-  ]
+  ],
+  "seed": 101,
+  "theme": "pitch",
+  "mascot": "michigol",
+  "archetype": "how-it-works"
 }

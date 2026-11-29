@@ -1,0 +1,111 @@
+{
+  "topic": "¿Por qué hacen erupción los volcanes?",
+  "slug": "por-que-hacen-erupcion-los-volcanes",
+  "ageBand": "8-10",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "+4%",
+  "seed": 2026,
+  "theme": "nature",
+  "mascot": "michigol",
+  "archetype": "detective",
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "type": "hook",
+      "title": "El misterio bajo la montaña",
+      "mascotExpression": "curious",
+      "narration": "¿Alguna vez te preguntaste por qué una montaña tranquila puede lanzar fuego y ceniza al cielo? Hoy abrimos un misterio subterráneo para descubrir qué despierta a un volcán.",
+      "visual": {
+        "badge": "CASO SUBTERRÁNEO",
+        "headline": "¿Qué despierta a un volcán?",
+        "subline": "Tres pistas escondidas bajo la Tierra",
+        "cards": [
+          { "title": "Calor extremo", "detail": "Roca derretida abajo", "icon": "flame" },
+          { "title": "Gas atrapado", "detail": "Burbujas con fuerza", "icon": "bolt" },
+          { "title": "Grietas", "detail": "Salidas hacia el cielo", "icon": "volcano" }
+        ]
+      }
+    },
+    {
+      "id": "scene-2-analogy",
+      "type": "analogy",
+      "title": "Como una botella con gas",
+      "mascotExpression": "pointing",
+      "narration": "Piensa en una botella de refresco agitada. Adentro el gas empuja con tanta fuerza que, apenas abres la tapa, todo sale disparado. En un volcán pasa algo muy parecido con el magma caliente.",
+      "visual": {
+        "badge": "PISTA COTIDIANA",
+        "headline": "La presión busca una salida",
+        "leftTitle": "Refresco agitado",
+        "leftValue": "Gas comprimido",
+        "leftDetail": "Al abrir la tapa, sale espuma",
+        "leftIcon": "water",
+        "connector": "≈",
+        "rightTitle": "Volcán activo",
+        "rightValue": "Magma con gas",
+        "rightDetail": "Empuja hacia arriba por el cráter",
+        "rightIcon": "volcano"
+      }
+    },
+    {
+      "id": "scene-3-steps",
+      "type": "steps",
+      "title": "Las tres fases de la erupción",
+      "mascotExpression": "happy",
+      "narration": "Sigamos las pistas en orden. Primero, a kilómetros de profundidad, el calor derrite la roca y forma magma. Segundo, los gases del magma suben y aumentan la presión. Y tercero, el magma rompe la cima y sale como lava brillante.",
+      "visual": {
+        "badge": "RUTA DEL MAGMA",
+        "headline": "De roca profunda a lava brillante",
+        "steps": [
+          {
+            "badge": "Pista 1",
+            "title": "Nace el magma",
+            "detail": "El calor profundo derrite la roca.",
+            "icon": "flame"
+          },
+          {
+            "badge": "Pista 2",
+            "title": "Sube la presión",
+            "detail": "Los gases empujan hacia arriba.",
+            "icon": "bolt"
+          },
+          {
+            "badge": "Pista 3",
+            "title": "Sale la lava",
+            "detail": "Escapa por el cráter y se enfría.",
+            "icon": "volcano"
+          }
+        ],
+        "takeaway": "Calor + Gas + Presión = Erupción volcánica"
+      }
+    },
+    {
+      "id": "scene-4-funfact",
+      "type": "funfact",
+      "title": "Hallazgo sorprendente",
+      "mascotExpression": "celebrating",
+      "narration": "Hallazgo sorprendente: más de tres cuartos de los volcanes de la Tierra están escondidos bajo el océano, creando islas nuevas cuando su lava se enfría en el agua.",
+      "visual": {
+        "badge": "HALLAZGO TOP",
+        "headline": "Volcanes secretos bajo el mar",
+        "heroIcon": "planet",
+        "factStat": "+75% bajo el océano",
+        "factDetail": "Cuando la lava submarina se enfría, ¡puede formar islas enteras!",
+        "chips": ["Magma = adentro", "Lava = afuera", "Crean islas"]
+      }
+    },
+    {
+      "id": "scene-5-outro",
+      "type": "outro",
+      "title": "Cierre del expediente",
+      "mascotExpression": "celebrating",
+      "narration": "Caso resuelto: los volcanes erupcionan cuando la presión del magma y los gases encuentra salida. Última pregunta detective: ¿cómo se llama la roca fundida cuando ya salió del volcán?",
+      "visual": {
+        "badge": "EXPEDIENTE CERRADO",
+        "takeaway": "Un volcán libera calor y presión desde el interior de la Tierra",
+        "challengePrompt": "¿Cómo se llama la roca fundida cuando ya salió del volcán?",
+        "challengeOptions": ["Magma", "Lava", "Granizo"],
+        "challengeHint": "¡Piensa en la pista 3!"
+      }
+    }
+  ]
+}

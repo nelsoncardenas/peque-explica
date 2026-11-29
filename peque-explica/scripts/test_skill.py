@@ -12,9 +12,9 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = SKILL_DIR / "assets" / "remotion-template"
 
 
-def load_generate_audio_module():
-    script_path = SKILL_DIR / "scripts" / "generate_audio.py"
-    spec = importlib.util.spec_from_file_location("generate_audio", script_path)
+def load_script_module(script_name: str):
+    script_path = SKILL_DIR / "scripts" / script_name
+    spec = importlib.util.spec_from_file_location(script_path.stem, script_path)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -22,7 +22,7 @@ def load_generate_audio_module():
 
 
 class TestSkillStructure(unittest.TestCase):
-    def test_skill_md_frontmatter_and_references(self) -> None:
+    def test_skill_md_frontmatter_version_and_references(self) -> None:
         skill_md = SKILL_DIR / "SKILL.md"
         self.assertTrue(skill_md.exists(), "SKILL.md must exist")
         content = skill_md.read_text(encoding="utf-8")
@@ -33,31 +33,41 @@ class TestSkillStructure(unittest.TestCase):
 
         name_m = re.search(r"^name:\s*(.+)$", fm, re.MULTILINE)
         desc_m = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
+        ver_m = re.search(r'^\s*version:\s*"?([^"\r\n]+)"?$', fm, re.MULTILINE)
         self.assertIsNotNone(name_m, "Frontmatter must declare name")
         self.assertIsNotNone(desc_m, "Frontmatter must declare description")
+        self.assertIsNotNone(ver_m, "Frontmatter must declare metadata.version")
 
         name = name_m.group(1).strip().strip('"').strip("'")
         desc = desc_m.group(1).strip().strip('"').strip("'")
+        version = ver_m.group(1).strip()
 
         self.assertEqual(name, SKILL_DIR.name, "Skill name must match parent directory")
         self.assertRegex(name, r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
         self.assertLessEqual(len(name), 64)
         self.assertTrue(0 < len(desc) <= 1024)
+        self.assertEqual(version, "0.2.0")
+
+        pkg = json.loads((TEMPLATE_DIR / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(pkg["version"], "0.2.0")
 
         for rel in [
             "references/pedagogy-age-bands.md",
             "references/visual-style-guide.md",
             "references/voices-and-audio.md",
+            "scripts/creative_brief.py",
             "scripts/generate_audio.py",
             "scripts/generate_sfx.py",
+            "scripts/remotion_cli.mjs",
             "scripts/qa_frames.mjs",
+            "assets/remotion-template/src/data/example-volcano-script.json",
         ]:
             self.assertTrue((SKILL_DIR / rel).exists(), f"Missing expected file: {rel}")
 
 
 class TestAgeMapping(unittest.TestCase):
     def test_map_age_to_band(self) -> None:
-        mod = load_generate_audio_module()
+        mod = load_script_module("generate_audio.py")
         cases = [
             (None, "8-10"),
             ("", "8-10"),
@@ -77,6 +87,49 @@ class TestAgeMapping(unittest.TestCase):
         for inp, expected in cases:
             with self.subTest(inp=inp):
                 self.assertEqual(mod.map_age_to_band(inp), expected)
+
+
+class TestCreativeBrief(unittest.TestCase):
+    def test_determinism_and_variability(self) -> None:
+        mod = load_script_module("creative_brief.py")
+        b1 = mod.build_creative_brief("¿Por qué brillan las estrellas?", age=9, seed=42)
+        b2 = mod.build_creative_brief("¿Por qué brillan las estrellas?", age=9, seed=42)
+        self.assertEqual(b1, b2)
+        self.assertEqual(b1["theme"], "space")
+        self.assertEqual(b1["ageBand"], "8-10")
+        self.assertEqual(len(b1["sceneHints"]), 5)
+
+        archetypes = set()
+        for s in range(1, 20):
+            brief = mod.build_creative_brief("Cómo funciona la memoria", age=8, seed=s)
+            archetypes.add(brief["archetype"])
+            self.assertNotEqual(brief["theme"], "pitch")
+        self.assertGreaterEqual(len(archetypes), 3)
+
+    def test_theme_keyword_inference(self) -> None:
+        mod = load_script_module("creative_brief.py")
+        self.assertEqual(mod.build_creative_brief("Volcanes activos", seed=7)["theme"], "nature")
+        self.assertEqual(mod.build_creative_brief("Ballenas en el océano", seed=7)["theme"], "ocean")
+        self.assertEqual(mod.build_creative_brief("Cómo viaja la electricidad", seed=7)["theme"], "lab")
+        self.assertEqual(mod.build_creative_brief("Torneo de fútbol", seed=7)["theme"], "pitch")
+
+
+class TestSeedAndExampleScripts(unittest.TestCase):
+    def test_derive_seed_and_volcano_script(self) -> None:
+        mod = load_script_module("generate_audio.py")
+        self.assertEqual(mod.derive_seed("volcanes"), mod.derive_seed("volcanes"))
+        self.assertNotEqual(mod.derive_seed("volcanes"), mod.derive_seed("planetas"))
+
+        volcano_path = TEMPLATE_DIR / "src" / "data" / "example-volcano-script.json"
+        data = json.loads(volcano_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(data["scenes"]), 5)
+        self.assertEqual(data["theme"], "nature")
+        self.assertEqual(data["archetype"], "detective")
+        self.assertIsInstance(data["seed"], int)
+
+        total_words = sum(len(s["narration"].split()) for s in data["scenes"])
+        self.assertGreaterEqual(total_words, 120)
+        self.assertLessEqual(total_words, 165)
 
 
 class TestGeneratedAssetsAndManifest(unittest.TestCase):

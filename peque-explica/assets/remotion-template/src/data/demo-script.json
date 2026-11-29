@@ -4,6 +4,10 @@
   "ageBand": "8-10",
   "voice": "es-MX-DaliaNeural",
   "rate": "+4%",
+  "seed": 101,
+  "theme": "pitch",
+  "mascot": "michigol",
+  "archetype": "how-it-works",
   "scenes": [
     {
       "id": "scene-1-hook",
@@ -16,7 +20,9 @@
         "headline": "¿Cuántos goles hiciste en total?",
         "subline": "4 partidos · 3 goles en cada partido",
         "groups": 4,
-        "itemsPerGroup": 3
+        "itemsPerGroup": 3,
+        "groupLabel": "Partido",
+        "icon": "soccer-ball"
       }
     },
     {
@@ -49,6 +55,7 @@
         "itemsPerGroup": 3,
         "groupLabel": "Partido",
         "itemLabel": "goles",
+        "icon": "soccer-ball",
         "equation": "4 × 3 = 12 goles"
       }
     },
@@ -63,6 +70,7 @@
         "headline": "El orden no cambia el marcador",
         "commutativeA": "4 × 3 = 12",
         "commutativeB": "3 × 4 = 12",
+        "showBallArrays": true,
         "subline": "4 grupos de 3  =  3 grupos de 4"
       }
     },
@@ -78,7 +86,8 @@
         "challengePrompt": "5 bolsas con 2 balones cada una",
         "challengeFormula": "5 × 2 = ?",
         "challengeGroups": 5,
-        "challengePerGroup": 2
+        "challengePerGroup": 2,
+        "icon": "soccer-ball"
       }
     }
   ]
