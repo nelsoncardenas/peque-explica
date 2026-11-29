@@ -29,6 +29,15 @@ AGE_BAND_RATES = {
 }
 
 
+def derive_seed(slug: str) -> int:
+    """Deterministic FNV-1a 32-bit unsigned hash matching src/utils/seed.ts."""
+    h = 0x811C9DC5
+    for ch in slug or "peque-explica":
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
 def map_age_to_band(age_input: str | int | None) -> str:
     """Map an explicit age or band string to one of ('5-7', '8-10', '11-13')."""
     if age_input is None:
@@ -118,25 +127,33 @@ async def synthesize_scene(
     audio_bytes = bytearray()
     word_events: list[dict[str, Any]] = []
 
-    async for chunk in communicate.stream():
-        chunk_type = chunk.get("type")
-        if chunk_type == "audio":
-            audio_bytes.extend(chunk["data"])
-        elif chunk_type == "WordBoundary":
-            offset_ms = round(chunk["offset"] / 10_000.0, 2)
-            dur_ms = round(chunk["duration"] / 10_000.0, 2)
-            word_text = str(chunk["text"]).strip()
-            if not word_text:
-                continue
-            word_events.append(
-                {
-                    "text": word_text if not word_events else f" {word_text}",
-                    "startMs": offset_ms,
-                    "endMs": round(offset_ms + max(dur_ms, 60.0), 2),
-                    "timestampMs": offset_ms,
-                    "confidence": 1.0,
-                }
-            )
+    try:
+        async for chunk in communicate.stream():
+            chunk_type = chunk.get("type")
+            if chunk_type == "audio":
+                audio_bytes.extend(chunk["data"])
+            elif chunk_type == "WordBoundary":
+                offset_ms = round(chunk["offset"] / 10_000.0, 2)
+                dur_ms = round(chunk["duration"] / 10_000.0, 2)
+                word_text = str(chunk["text"]).strip()
+                if not word_text:
+                    continue
+                word_events.append(
+                    {
+                        "text": word_text if not word_events else f" {word_text}",
+                        "startMs": offset_ms,
+                        "endMs": round(offset_ms + max(dur_ms, 60.0), 2),
+                        "timestampMs": offset_ms,
+                        "confidence": 1.0,
+                    }
+                )
+    except Exception as exc:
+        raise RuntimeError(
+            f"edge-tts failed to synthesize {mp3_path.name} (voice={voice}). "
+            "PequeExplica requires outbound internet access for edge-tts; if you are "
+            "running inside a network-restricted sandbox, re-run with network access enabled. "
+            f"Original error: {exc}"
+        ) from exc
 
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
     mp3_path.write_bytes(bytes(audio_bytes))
@@ -168,6 +185,10 @@ async def generate_all(
     voice = voice_override or script_data.get("voice") or DEFAULT_VOICE
     rate = rate_override or script_data.get("rate") or AGE_BAND_RATES[age_band]
     scenes_in = script_data["scenes"]
+    slug = script_data["slug"]
+    seed = script_data.get("seed")
+    if seed is None:
+        seed = derive_seed(slug)
 
     audio_dir.mkdir(parents=True, exist_ok=True)
     manifest_scenes: list[dict[str, Any]] = []
@@ -214,28 +235,32 @@ async def generate_all(
             shifted_captions.append(item)
             global_captions.append(item)
 
-        manifest_scenes.append(
-            {
-                "id": scene["id"],
-                "type": scene["type"],
-                "title": scene["title"],
-                "narration": scene["narration"],
-                "mascotExpression": scene.get("mascotExpression", "happy"),
-                "audioFile": f"audio/{mp3_filename}",
-                "audioDurationMs": duration_ms,
-                "leadInFrames": lead_in_frames,
-                "startFrame": cursor_frame,
-                "durationInFrames": duration_in_frames,
-                "visual": scene.get("visual", {}),
-                "captions": shifted_captions,
-            }
-        )
+        scene_entry: dict[str, Any] = {
+            "id": scene["id"],
+            "type": scene["type"],
+            "title": scene["title"],
+            "narration": scene["narration"],
+            "mascotExpression": scene.get("mascotExpression", "happy"),
+            "audioFile": f"audio/{mp3_filename}",
+            "audioDurationMs": duration_ms,
+            "leadInFrames": lead_in_frames,
+            "startFrame": cursor_frame,
+            "durationInFrames": duration_in_frames,
+            "visual": scene.get("visual", {}),
+            "captions": shifted_captions,
+        }
+        if "mascotSide" in scene:
+            scene_entry["mascotSide"] = scene["mascotSide"]
+        if "layoutVariant" in scene:
+            scene_entry["layoutVariant"] = scene["layoutVariant"]
+
+        manifest_scenes.append(scene_entry)
         cursor_frame += duration_in_frames
 
     total_duration_sec = round(cursor_frame / fps, 2)
-    manifest = {
+    manifest: dict[str, Any] = {
         "topic": script_data["topic"],
-        "slug": script_data["slug"],
+        "slug": slug,
         "ageBand": age_band,
         "voice": voice,
         "rate": rate,
@@ -244,9 +269,13 @@ async def generate_all(
         "height": 1080,
         "totalDurationInFrames": cursor_frame,
         "totalDurationSec": total_duration_sec,
+        "seed": seed,
         "scenes": manifest_scenes,
         "captions": global_captions,
     }
+    for opt_key in ("theme", "mascot", "archetype"):
+        if opt_key in script_data and script_data[opt_key] is not None:
+            manifest[opt_key] = script_data[opt_key]
 
     manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_text(

@@ -1,155 +1,218 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { MichiGol } from "../components/MichiGol";
+import { renderCustomVisual } from "../components/CustomVisualSlot";
+import { TopicIcon } from "../components/Icons";
+import { Mascot } from "../components/Mascot";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { BODY_FONT, BOUNCY_SPRING, COLORS, DISPLAY_FONT, SNAPPY_SPRING } from "../theme";
-import type { SceneManifest } from "../types";
+import { deriveSceneVariation } from "../utils/seed";
+import type { SceneProps } from "./HookQuestion";
 
-export const AnalogyStage: React.FC<{ scene: SceneManifest }> = ({ scene }) => {
+const valueFontSize = (text: string, isRight: boolean) => {
+  if (text.length <= 10) return isRight ? 74 : 62;
+  if (text.length <= 18) return isRight ? 54 : 48;
+  return 36;
+};
+
+export const AnalogyStage: React.FC<SceneProps> = ({
+  scene,
+  sceneIndex,
+  palette,
+  seed,
+  mascot,
+  theme,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const v = scene.visual;
+  const variation = deriveSceneVariation(seed, sceneIndex);
+  const mascotSide = scene.mascotSide ?? variation.mascotSide;
+  const hasMascot = mascot !== "none";
+  const custom = renderCustomVisual(scene, palette, seed);
 
   const leftEnter = spring({ frame: Math.max(0, frame - 8), fps, config: SNAPPY_SPRING });
-  const arrowEnter = spring({ frame: Math.max(0, frame - 24), fps, config: BOUNCY_SPRING });
-  const rightEnter = spring({ frame: Math.max(0, frame - 32), fps, config: BOUNCY_SPRING });
+  const arrowEnter = spring({ frame: Math.max(0, frame - 22), fps, config: BOUNCY_SPRING });
+  const rightEnter = spring({ frame: Math.max(0, frame - 30), fps, config: BOUNCY_SPRING });
+
+  const leftVal = v.leftValue ?? v.leftFormula ?? "Idea A";
+  const rightVal = v.rightValue ?? v.rightFormula ?? "Idea B";
+  const connector = v.connector ?? "➜";
 
   return (
     <SceneWrapper
       badge={v.badge ?? "ANALOGÍA"}
-      badgeColor={COLORS.blueBadge}
+      badgeColor={palette.secondaryBadge}
+      badgeAlign={variation.badgeAlign}
       durationInFrames={scene.durationInFrames}
     >
-      <div style={{ display: "flex", alignItems: "center", width: "100%", gap: 36 }}>
-        {/* Mascot on left pointing right */}
-        <div style={{ width: 320, display: "flex", justifyContent: "center" }}>
-          <MichiGol expression={scene.mascotExpression} scale={1.04} />
-        </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: mascotSide === "left" ? "row" : "row-reverse",
+          alignItems: "center",
+          width: "100%",
+          gap: 36,
+        }}
+      >
+        {hasMascot && (
+          <div style={{ width: 320, display: "flex", justifyContent: "center" }}>
+            <Mascot
+              id={mascot}
+              expression={scene.mascotExpression}
+              scale={1.04}
+              flipX={mascotSide === "right"}
+              theme={theme}
+            />
+          </div>
+        )}
 
-        {/* Split comparison cards */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 26 }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
               fontFamily: DISPLAY_FONT,
               fontWeight: 700,
-              fontSize: 54,
-              color: COLORS.navy,
-              textShadow: "0 3px 0 rgba(255,255,255,0.8)",
+              fontSize: 52,
+              color: palette.headlineColor,
+              textShadow: palette.headlineShadow,
             }}
           >
             {v.headline ?? scene.title}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            {/* Left: Long addition */}
-            <div
-              style={{
-                flex: 1,
-                backgroundColor: COLORS.cream,
-                border: `5px solid ${COLORS.navy}`,
-                borderRadius: 32,
-                padding: "32px 28px",
-                boxShadow: "0 12px 0 #13293D",
-                transform: `scale(${leftEnter})`,
-                textAlign: "center",
-              }}
-            >
+          {custom ? (
+            custom
+          ) : (
+            <div style={{ display: "flex", alignItems: "stretch", gap: 22 }}>
+              {/* Left comparison card */}
               <div
                 style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontWeight: 700,
-                  fontSize: 30,
-                  color: COLORS.coral,
-                  marginBottom: 14,
+                  flex: 1,
+                  backgroundColor: palette.cardBg,
+                  border: `5px solid ${palette.cardBorder}`,
+                  borderRadius: 32,
+                  padding: "28px 26px",
+                  boxShadow: palette.cardShadow,
+                  transform: `scale(${leftEnter})`,
+                  textAlign: "center",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 12,
                 }}
               >
-                {v.leftTitle ?? "Camino largo"}
+                {v.leftIcon && <TopicIcon name={v.leftIcon} size={62} animate />}
+                <div
+                  style={{
+                    fontFamily: DISPLAY_FONT,
+                    fontWeight: 700,
+                    fontSize: 28,
+                    color: COLORS.coral,
+                  }}
+                >
+                  {v.leftTitle ?? "Antes"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: DISPLAY_FONT,
+                    fontWeight: 700,
+                    fontSize: valueFontSize(leftVal, false),
+                    lineHeight: 1.12,
+                    color: COLORS.navy,
+                  }}
+                >
+                  {leftVal}
+                </div>
+                {v.leftDetail && (
+                  <div
+                    style={{
+                      fontFamily: BODY_FONT,
+                      fontWeight: 700,
+                      fontSize: 24,
+                      color: COLORS.navySoft,
+                    }}
+                  >
+                    {v.leftDetail}
+                  </div>
+                )}
               </div>
-              <div
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontWeight: 700,
-                  fontSize: 64,
-                  color: COLORS.navy,
-                  marginBottom: 12,
-                }}
-              >
-                {v.leftFormula ?? "3 + 3 + 3 + 3"}
-              </div>
-              <div
-                style={{
-                  fontFamily: BODY_FONT,
-                  fontWeight: 700,
-                  fontSize: 26,
-                  color: COLORS.navySoft,
-                }}
-              >
-                {v.leftDetail ?? "Paso por paso..."}
-              </div>
-            </div>
 
-            {/* Turbo Arrow */}
-            <div
-              style={{
-                transform: `scale(${arrowEnter})`,
-                fontFamily: DISPLAY_FONT,
-                fontWeight: 700,
-                fontSize: 68,
-                color: COLORS.gold,
-                WebkitTextStroke: `4px ${COLORS.navy}`,
-              }}
-            >
-              ➜
-            </div>
+              {/* Connector */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transform: `scale(${arrowEnter})`,
+                  fontFamily: DISPLAY_FONT,
+                  fontWeight: 700,
+                  fontSize: connector.length > 2 ? 44 : 64,
+                  color: COLORS.gold,
+                  WebkitTextStroke: `3.5px ${COLORS.navy}`,
+                  flexShrink: 0,
+                }}
+              >
+                {connector}
+              </div>
 
-            {/* Right: Multiplication shortcut */}
-            <div
-              style={{
-                flex: 1,
-                backgroundColor: "#FFF6D6",
-                border: `6px solid ${COLORS.navy}`,
-                borderRadius: 32,
-                padding: "32px 28px",
-                boxShadow: "0 12px 0 #13293D",
-                transform: `scale(${rightEnter})`,
-                textAlign: "center",
-              }}
-            >
+              {/* Right comparison card */}
               <div
                 style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontWeight: 700,
-                  fontSize: 30,
-                  color: COLORS.pitchDark,
-                  marginBottom: 14,
+                  flex: 1,
+                  backgroundColor: palette.cardAltBg,
+                  border: `6px solid ${palette.cardBorder}`,
+                  borderRadius: 32,
+                  padding: "28px 26px",
+                  boxShadow: palette.cardShadow,
+                  transform: `scale(${rightEnter})`,
+                  textAlign: "center",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 12,
                 }}
               >
-                {v.rightTitle ?? "Atajo turbo"}
-              </div>
-              <div
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontWeight: 700,
-                  fontSize: 82,
-                  color: COLORS.orange,
-                  WebkitTextStroke: `2.5px ${COLORS.navy}`,
-                  marginBottom: 12,
-                }}
-              >
-                {v.rightFormula ?? "4 × 3"}
-              </div>
-              <div
-                style={{
-                  fontFamily: BODY_FONT,
-                  fontWeight: 800,
-                  fontSize: 26,
-                  color: COLORS.navy,
-                }}
-              >
-                {v.rightDetail ?? "¡Más rápido y claro!"}
+                {v.rightIcon && (
+                  <TopicIcon name={v.rightIcon} size={62} animate phaseOffset={12} />
+                )}
+                <div
+                  style={{
+                    fontFamily: DISPLAY_FONT,
+                    fontWeight: 700,
+                    fontSize: 28,
+                    color: palette.successBannerBg,
+                  }}
+                >
+                  {v.rightTitle ?? "Ahora"}
+                </div>
+                <div
+                  style={{
+                    fontFamily: DISPLAY_FONT,
+                    fontWeight: 700,
+                    fontSize: valueFontSize(rightVal, true),
+                    lineHeight: 1.12,
+                    color: COLORS.orange,
+                    WebkitTextStroke: rightVal.length <= 12 ? `2px ${COLORS.navy}` : undefined,
+                  }}
+                >
+                  {rightVal}
+                </div>
+                {v.rightDetail && (
+                  <div
+                    style={{
+                      fontFamily: BODY_FONT,
+                      fontWeight: 800,
+                      fontSize: 24,
+                      color: COLORS.navy,
+                    }}
+                  >
+                    {v.rightDetail}
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </SceneWrapper>

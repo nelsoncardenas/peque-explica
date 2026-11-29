@@ -5,6 +5,8 @@ import { COLORS, DISPLAY_FONT, SAFE_ZONES, SNAPPY_SPRING } from "../theme";
 interface SceneWrapperProps {
   badge?: string;
   badgeColor?: string;
+  badgeAlign?: "flex-start" | "center";
+  borderColor?: string;
   durationInFrames: number;
   children: React.ReactNode;
 }
@@ -12,6 +14,8 @@ interface SceneWrapperProps {
 export const SceneWrapper: React.FC<SceneWrapperProps> = ({
   badge,
   badgeColor = COLORS.orange,
+  badgeAlign = "flex-start",
+  borderColor = COLORS.navy,
   durationInFrames,
   children,
 }) => {
@@ -48,10 +52,10 @@ export const SceneWrapper: React.FC<SceneWrapperProps> = ({
       {badge && (
         <div
           style={{
-            alignSelf: "flex-start",
+            alignSelf: badgeAlign,
             backgroundColor: badgeColor,
             color: COLORS.white,
-            border: `4px solid ${COLORS.navy}`,
+            border: `4px solid ${borderColor}`,
             borderRadius: 999,
             padding: "8px 26px",
             fontFamily: DISPLAY_FONT,
