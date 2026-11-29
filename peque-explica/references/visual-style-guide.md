@@ -2,45 +2,36 @@
 
 ## 1. Estética General
 - **Formato:** 16:9 horizontal (`1920 × 1080`, 30 fps).
-- **Estilo:** Vectorial geométrico plano estilo **Kurzgesagt-lite** — formas redondeadas, sombras suaves en capas, alto contraste y energía alegre pensada para niños.
+- **Estilo:** Vectorial geométrico plano estilo **Kurzgesagt-lite** — formas redondeadas, contornos limpios en `navy` (`#13293D`), sombras sólidas en capas y alto contraste pensado para niños.
 - **Cero imágenes rasterizadas externas:** Todo se dibuja en SVG limpio y componentes React deterministas.
 
-## 2. Paleta de Colores (Estadio Soleado / Aventura)
+## 2. Seis Temas Visuales (`ThemeBackdrop` + `src/theme.ts`)
 
-| Token | Hex | Uso |
+Selecciona `theme` en `script.json` (o deja que `creative_brief.py` lo elija según el tema y la semilla):
+
+| `theme` | Escenario animado | Ideal para |
 | :--- | :--- | :--- |
-| `skyTop` | `#1E90FF` | Parte superior del cielo |
-| `skyBottom` | `#BFE7FF` | Horizonte luminoso |
-| `pitchGreen` | `#2ECC71` | Franja inferior de césped y acentos positivos |
-| `pitchDark` | `#1FA358` | Detalles de sombra en césped |
-| `gold` | `#FFC83D` | Resaltado karaoke, insignias "¡Dato Crack!", trofeos |
-| `orange` | `#FF6B35` | Energía, flechas turbo, detalles de `MichiGol` |
-| `navy` | `#13293D` | Texto principal de alto contraste y fondo de `KaraokePill` |
-| `cream` | `#FFFDF5` | Tarjetas de contenido limpias |
-| `coral` | `#FF5C77` | Acentos cálidos y contrastes |
+| **`sky`** | Cielo soleado, nubes suaves y colinas verdes | Temas generales, vida cotidiana, lenguaje |
+| **`space`** | Cosmos índigo con estrellas parpadeantes y planeta anillado | Astronomía, física, cohetes, planetas |
+| **`nature`** | Cielo luminoso, montañas geométricas y colinas boscosas | Volcanes, biología, clima, animales, plantas |
+| **`ocean`** | Rayos de luz submarinos y burbujas ascendentes | Vida marina, ciclo del agua, océanos |
+| **`lab`** | Cuadrícula de laboratorio menta/cielo con formas geométricas | Ciencia, electricidad, tecnología, inventos |
+| **`pitch`** | Estadio soleado con línea de cancha (demo original) | Deportes, fútbol, juegos de conteo deportivo |
 
-## 3. Tipografía Local (Sin Dependencia de Red)
-- **Títulos y números grandes (`DISPLAY_FONT`):** `Fredoka` (`@fontsource/fredoka`, pesos 500/600/700).
-- **Cuerpo y subtítulos (`BODY_FONT`):** `Nunito` (`@fontsource/nunito`, pesos 600/700/800).
-- Ambas fuentes incluyen diacríticos completos del español (`á é í ó ú ü ñ ¿ ¡`).
+## 3. Kit de 22 Iconos SVG Integrados (`src/components/Icons.tsx`)
+Usa cualquier icono por nombre en `script.json` (`icon`, `heroIcon`, `leftIcon`, `rightIcon`, `cards[].icon`, `steps[].icon`):
+`soccer-ball`, `star`, `bolt`, `rocket`, `planet`, `volcano`, `flame`, `leaf`, `water`, `atom`, `lightbulb`, `magnifying-glass`, `heart`, `book`, `gear`, `trophy`, `compass`, `dino`, `sparkles`, `question`, `check`, `warning`.
 
-## 4. Rejilla y Zonas Seguras (`1920 × 1080`)
-- **Barra de progreso superior:** `y = 28..72` (5 puntos/píldoras de escena).
-- **Escenario principal:** `x = 80..1840`, `y = 110..865`.
-  - Carril dedicado a `MichiGol`: lateral izquierdo o derecho (~`340px` de ancho) sin solaparse con tarjetas ni ecuaciones.
-- **Zona segura de `KaraokePill`:** `y = 895..1046` (`bottom: 34px`, altura ~`96px`). **Ningún elemento de escena debe invadir `y > 875`.**
+## 4. Escenas Guiadas por Datos y Slot SVG Personalizado
+- Todas las escenas (`HookQuestion`, `AnalogyStage`, `StepDiagram`, `FunFactPop`, `OutroSpark`) se renderizan desde `script.json` sin editar TSX.
+- Para una ilustración SVG a medida en una escena específica, regístrala en `src/components/CustomVisualSlot.tsx` (`CUSTOM_VISUALS["mi-clave"] = MiComponente`) y pon `"customComponent": "mi-clave"` en `scene.visual`.
 
-## 5. Personaje / Mascota (Ejemplo por defecto: `MichiGol`)
-- El usuario puede pedir cualquier personaje o mascota para su video (robot, dinosaurio, astronauta, etc.). Como ejemplo listo para usar, la plantilla incluye a **`MichiGol`** (gato naranja atigrado/crema con camiseta `#10` celeste y dorada, medias deportivas y balón geométrico).
-- **4 expresiones obligatorias** (para `MichiGol` o cualquier personaje personalizado):
-  - `curious`: cabeza ligeramente inclinada, ceja levantada, signo `?` flotante (`HookQuestion`).
-  - `pointing`: pata extendida señalando el diagrama (`AnalogyStage`).
-  - `happy`: sonrisa amplia y mejillas brillantes (`StepDiagram`).
-  - `celebrating`: ambas patas arriba con estrellas doradas (`FunFactPop`, `OutroSpark`).
+## 5. Mascota (`src/components/Mascot.tsx`)
+- **`michigol`** *(predeterminada)*: gato geométrico naranja con 4 expresiones (`curious`, `pointing`, `happy`, `celebrating`). Oculta automáticamente el balón de fútbol cuando `theme !== "pitch"`.
+- **`none`**: oculta la mascota y expande las tarjetas a ancho completo.
+- **Mascota personalizada:** registra tu componente SVG en `CUSTOM_MASCOTS["mi-mascota"]` en `src/components/Mascot.tsx` y declara `"mascot": "mi-mascota"` en `script.json`.
 
-## 6. Física de Movimiento
-- **Nunca uses `transition` de CSS** en Remotion.
-- Usa `spring()` con los presets de `src/theme.ts`:
-  - `BOUNCY_SPRING`: `{ damping: 12, stiffness: 140, mass: 0.9 }` (entradas divertidas).
-  - `SNAPPY_SPRING`: `{ damping: 16, stiffness: 200, mass: 0.8 }` (tarjetas y números).
-  - `GENTLE_SPRING`: `{ damping: 20, stiffness: 100, mass: 1.0 }` (fondos y transiciones suaves).
+## 6. Tipografía Local, Zonas Seguras y Física Determinista
+- **Fuentes locales (sin red):** `DISPLAY_FONT` (`Fredoka`) y `BODY_FONT` (`Nunito`) con soporte completo de `á é í ó ú ü ñ ¿ ¡`.
+- **Zona segura de `KaraokePill`:** `y = 895..1046` (`paddingBottom: 185px`). **Ningún elemento de escena debe invadir `y > 875`.**
+- **Prohibido `transition` de CSS y `Math.random()`:** usa `spring()` / `interpolate()` y `src/utils/seed.ts` (`createSeededRng`) para que cada fotograma sea 100% determinista.
